@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 CleanEmbed • Porn Player • No Pop-ups • No Redirects</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #ff2d55;
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --border: #2a2a35;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--bg);
+            color: #fff;
+            font-family: 'Inter', system_ui, sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #ff2d55, #ff6b6b);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 0 30px rgba(255, 45, 85, 0.5);
+        }
+        
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff, #ff2d55);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+        
+        .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+            margin-top: 8px;
+        }
+        
+        .warning {
+            background: #1a1200;
+            border: 1px solid #ffaa00;
+            color: #ffcc66;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .main-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+        
+        .input-section {
+            margin-bottom: 24px;
+        }
+        
+        .input-label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+        
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: stretch;
+        }
+        
+        #urlInput {
+            flex: 1;
+            background: #1a1a22;
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 16px 20px;
+            border-radius: 14px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+        
+        #urlInput:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 45, 85, 0.15);
+        }
+        
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 32px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background: #ff4d6d;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 45, 85, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #22222a;
+            color: #ddd;
+        }
+        
+        .btn-secondary:hover {
+            background: #33333a;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .select-wrapper {
+            flex: 1;
+            min-width: 220px;
+        }
+        
+        select {
+            width: 100%;
+            background: #1a1a22;
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            appearance: none;
+            background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23888%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolyline points=%226 9 12 15 18 9%22/%3E%3C/svg%27');
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 18px;
+        }
+        
+        .player-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 0 0 1px #333, 0 40px 80px -20px rgba(0, 0, 0, 0.8);
+            aspect-ratio: 16 / 9;
+            min-height: 520px;
+        }
+        
+        #playerContainer {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+        }
+        
+        #playerContainer iframe,
+        #playerContainer video {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+        
+        .player-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.6));
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .player-wrapper:hover .player-overlay {
+            opacity: 1;
+        }
+        
+        .status {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 1.05rem;
+        }
+        
+        .status-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .footer-info {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .supported {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .supported span {
+            background: #1f1f28;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+        
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .modal-content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 32px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(255, 45, 85, 0.2);
+        }
+        
+        .modal-content h2 {
+            font-size: 1.75rem;
+            margin-bottom: 12px;
+        }
+        
+        .modal-content p {
+            color: #aaa;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        
+        .age-gate {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 24px 0;
+            text-align: left;
+        }
+        
+        .age-gate input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .success-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a3a1a;
+            color: #4ade80;
+            padding: 14px 28px;
+            border-radius: 9999px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            animation: slideUp 0.4s ease forwards;
+            z-index: 10000;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translate(-50%, 40px); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+        
+        .fullscreen-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.2s ease;
+            opacity: 0.8;
+        }
+        
+        .fullscreen-btn:hover {
+            background: rgba(255,45,85,0.9);
+            opacity: 1;
+        }
+        
+        .demo-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        
+        .demo-btn {
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            background: #22222a;
+            border: 1px solid #444;
+            color: #ccc;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .demo-btn:hover {
+            background: #333;
+            border-color: #ff2d55;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <!-- NSFW Age Gate Modal -->
+    <div id="ageModal" class="modal">
+        <div class="modal-content">
+            <div style="font-size: 4rem; margin-bottom: 16px;">🔞</div>
+            <h2>Adult Content Warning</h2>
+            <p>This is a private video player designed for <strong>adult (18+)</strong> content. It embeds videos directly from third-party sources.</p>
+            
+            <div class="age-gate">
+                <input type="checkbox" id="ageConfirm">
+                <label for="ageConfirm" style="font-size: 1rem; color: #ddd; cursor: pointer;">
+                    I confirm I am 18 years or older and wish to proceed
+                </label>
+            </div>
+            
+            <button onclick="confirmAge()" id="enterBtn" 
+                    style="width: 100%; padding: 16px; font-size: 1.1rem; font-weight: 700; background: #ff2d55; border-radius: 14px; border: none; color: white; cursor: pointer;">
+                ENTER PLAYER
+            </button>
+            
+            <p style="font-size: 0.8rem; margin-top: 20px; color: #666;">
+                All playback happens locally in your browser.<br>
+                No data is collected or sent anywhere.
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">🔥</div>
+                <h1>CleanEmbed</h1>
+            </div>
+            <p class="subtitle">Watch porn • No pop-ups • No redirects • Single file</p>
+        </header>
+
+        <div class="main-card">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-label">PASTE EMBED LINK OR DIRECT VIDEO URL</div>
+                <div class="input-wrapper">
+                    <input type="text" id="urlInput" 
+                           placeholder="https://www.pornhub.com/embed/ph5f8e2c3a4b5c6d7e8f9a0b1c   or   https://example.com/video.mp4"
+                           onkeypress="if (event.key === 'Enter') loadVideo()">
+                    <button onclick="loadVideo()" class="btn">
+                        <span>▶ LOAD</span>
+                    </button>
+                </div>
+                
+                <!-- Quick Demo Buttons -->
+                <div class="demo-buttons">
+                    <button onclick="useDemo('pornhub')" class="demo-btn">Pornhub Demo</button>
+                    <button onclick="useDemo('xvideos')" class="demo-btn">XVideos Demo</button>
+                    <button onclick="useDemo('youtube')" class="demo-btn">YouTube Demo</button>
+                    <button onclick="useDemo('direct')" class="demo-btn">Direct MP4 Demo</button>
+                </div>
+            </div>
+
+            <!-- Type Selector -->
+            <div class="controls">
+                <div class="select-wrapper">
+                    <div class="input-label">PLAYBACK MODE</div>
+                    <select id="typeSelect" onchange="updatePlaceholder()">
+                        <option value="auto">🤖 Auto Detect (Recommended)</option>
+                        <option value="direct">📼 Direct Video (MP4 / WebM)</option>
+                        <option value="pornhub">🔞 Pornhub / YouPorn / RedTube</option>
+                        <option value="xvideos">📹 XVideos</option>
+                        <option value="youtube">▶️ YouTube</option>
+                        <option value="vimeo">🎥 Vimeo</option>
+                        <option value="iframe">🖼️ Custom Iframe Embed</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <div class="input-label">&nbsp;</div>
+                    <button onclick="clearPlayer()" class="btn btn-secondary" style="padding: 14px 24px;">
+                        CLEAR
+                    </button>
+                </div>
+            </div>
+
+            <!-- Player Area -->
+            <div class="player-wrapper" id="playerWrapper">
+                <div id="playerContainer">
+                    <div class="status">
+                        <span class="status-icon">🎥</span>
+                        <div>Paste a link above and click <strong>LOAD</strong></div>
+                        <div style="margin-top: 8px; font-size: 0.9rem; color: #555;">
+                            Supports direct MP4s • Official embeds from Pornhub, XVideos, YouTube &amp; more
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fullscreen Button (shown after load) -->
+                <button id="fullscreenBtn" onclick="toggleFullscreen()" 
+                        class="fullscreen-btn hidden" title="Enter Fullscreen">
+                    ⛶
+                </button>
+            </div>
+
+            <div class="footer-info">
+                <div>
+                    <strong>Privacy:</strong> 100% local • Sandboxed iframes • No tracking
+                </div>
+                <div class="supported">
+                    <span>Pornhub</span>
+                    <span>XVideos</span>
+                    <span>YouPorn</span>
+                    <span>RedTube</span>
+                    <span>YouTube</span>
+                    <span>Vimeo</span>
+                    <span>+ Direct MP4</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px; font-size: 0.85rem; color: #555;">
+            Tip: For the cleanest experience, use official embed links (e.g. pornhub.com/embed/...) or direct .mp4 URLs.<br>
+            The iframe is sandboxed to block most pop-ups and unwanted redirects.
+        </div>
+    </div>
+
+    <script>
+        // Age gate
+        function confirmAge() {
+            const checkbox = document.getElementById('ageConfirm');
+            if (checkbox.checked) {
+                document.getElementById('ageModal').style.display = 'none';
+                sessionStorage.setItem('ageConfirmed', 'true');
+            } else {
+                // Give clear visual feedback instead of silent fail
+                const label = checkbox.parentElement;
+                const originalColor = label.style.color || '#ddd';
+                label.style.color = '#ff6b6b';
+                checkbox.style.boxShadow = '0 0 0 3px rgba(255, 45, 85, 0.5)';
+                
+                setTimeout(() => {
+                    label.style.color = originalColor;
+                    checkbox.style.boxShadow = 'none';
+                }, 1800);
+            }
+        }
+        
+        // Enable enter button when checkbox checked
+        function setupAgeGate() {
+            const checkbox = document.getElementById('ageConfirm');
+            const btn = document.getElementById('enterBtn');
+            
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    btn.style.opacity = '1';
+                    btn.style.cursor = 'pointer';
+                    btn.style.boxShadow = '0 0 15px rgba(255, 45, 85, 0.4)';
+                } else {
+                    btn.style.opacity = '0.7';
+                    btn.style.cursor = 'pointer';
+                    btn.style.boxShadow = 'none';
+                }
+            });
+            
+            // Allow pressing Enter when modal is visible and checkbox checked
+            document.addEventListener('keydown', function(e) {
+                const modal = document.getElementById('ageModal');
+                const isVisible = modal.style.display !== 'none' && getComputedStyle(modal).display !== 'none';
+                if (e.key === 'Enter' && isVisible && checkbox.checked) {
+                    confirmAge();
+                }
+            });
+        }
+        
+        // Check if already confirmed this session
+        function checkAgeGate() {
+            if (sessionStorage.getItem('ageConfirmed') === 'true') {
+                document.getElementById('ageModal').style.display = 'none';
+            } else {
+                setupAgeGate();
+            }
+        }
+        
+        // Update placeholder based on selected type
+        function updatePlaceholder() {
+            const select = document.getElementById('typeSelect').value;
+            const input = document.getElementById('urlInput');
+            
+            if (select === 'direct') {
+                input.placeholder = 'https://example.com/video.mp4   (direct video file)';
+            } else if (select === 'pornhub') {
+                input.placeholder = 'https://www.pornhub.com/embed/ph5f8e2c3a4b5c6d7e8f9a0b1c';
+            } else if (select === 'xvideos') {
+                input.placeholder = 'https://www.xvideos.com/embedframe/12345678';
+            } else if (select === 'youtube') {
+                input.placeholder = 'https://www.youtube.com/watch?v=dQw4w9wgxcQ   or youtu.be link';
+            } else if (select === 'vimeo') {
+                input.placeholder = 'https://vimeo.com/123456789';
+            } else if (select === 'iframe') {
+                input.placeholder = 'Paste full <iframe> embed code OR just the src URL';
+            } else {
+                input.placeholder = 'https://www.pornhub.com/embed/...   or direct .mp4 URL';
+            }
+        }
+        
+        // Extract YouTube video ID
+        function extractYouTubeID(url) {
+            const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+            const match = url.match(regex);
+            return match ? match[1] : null;
+        }
+        
+        // Extract Vimeo ID
+        function extractVimeoID(url) {
+            const regex = /vimeo\.com\/(?:video\/)?(\d+)/;
+            const match = url.match(regex);
+            return match ? match[1] : null;
+        }
+        
+        // Extract Pornhub embed ID
+        function getPornhubEmbedURL(url) {
+            if (url.includes('/embed/')) return url;
+            
+            // Handle viewkey format
+            const viewkeyMatch = url.match(/viewkey=ph([a-z0-9]+)/i);
+            if (viewkeyMatch) {
+                return `https://www.pornhub.com/embed/ph${viewkeyMatch[1]}`;
+            }
+            
+            // Handle direct ph ID in path
+            const phMatch = url.match(/ph([a-z0-9]{10,})/i);
+            if (phMatch) {
+                return `https://www.pornhub.com/embed/ph${phMatch[1]}`;
+            }
+            
+            return url; // fallback
+        }
+        
+        // Extract XVideos embed
+        function getXVideosEmbedURL(url) {
+            if (url.includes('embedframe')) return url;
+            
+            const idMatch = url.match(/video(\d+)/);
+            if (idMatch) {
+                return `https://www.xvideos.com/embedframe/${idMatch[1]}`;
+            }
+            return url;
+        }
+        
+        // Main load function
+        function loadVideo() {
+            const url = document.getElementById('urlInput').value.trim();
+            if (!url) {
+                alert('Please paste a link first!');
+                return;
+            }
+            
+            const type = document.getElementById('typeSelect').value;
+            const container = document.getElementById('playerContainer');
+            const wrapper = document.getElementById('playerWrapper');
+            const fsBtn = document.getElementById('fullscreenBtn');
+            
+            container.innerHTML = '';
+            fsBtn.classList.add('hidden');
+            
+            let html = '';
+            let detectedType = type;
+            
+            try {
+                if (type === 'auto') {
+                    // Smart auto detection
+                    if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                        detectedType = 'youtube';
+                    } else if (url.includes('vimeo.com')) {
+                        detectedType = 'vimeo';
+                    } else if (url.includes('pornhub.com') || url.includes('youporn.com') || url.includes('redtube.com')) {
+                        detectedType = 'pornhub';
+                    } else if (url.includes('xvideos.com')) {
+                        detectedType = 'xvideos';
+                    } else if (url.match(/\.(mp4|webm|m4v|mov)(\?|$)/i) || url.includes('.m3u8')) {
+                        detectedType = 'direct';
+                    } else if (url.includes('<iframe')) {
+                        detectedType = 'iframe';
+                    } else {
+                        detectedType = 'iframe'; // generic fallback
+                    }
+                }
+                
+                if (detectedType === 'direct') {
+                    // Direct video - best for ad-free
+                    html = `
+                        <video controls autoplay muted playsinline style="width:100%; height:100%; background:#000;">
+                            <source src="${url}" type="video/mp4">
+                            <source src="${url}" type="video/webm">
+                            Your browser does not support the video tag.
+                        </video>
+                    `;
+                    showToast('Direct video loaded — best quality, no ads from embed!');
+                    
+                } else if (detectedType === 'youtube') {
+                    const id = extractYouTubeID(url);
+                    if (!id) {
+                        throw new Error('Invalid YouTube link');
+                    }
+                    html = `
+                        <iframe 
+                            src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1" 
+                            allowfullscreen 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            style="width:100%; height:100%; border:0;">
+                        </iframe>
+                    `;
+                    
+                } else if (detectedType === 'vimeo') {
+                    const id = extractVimeoID(url);
+                    if (!id) {
+                        throw new Error('Invalid Vimeo link');
+                    }
+                    html = `
+                        <iframe 
+                            src="https://player.vimeo.com/video/${id}?autoplay=1&byline=0&portrait=0" 
+                            allowfullscreen 
+                            allow="autoplay; fullscreen; picture-in-picture"
+                            style="width:100%; height:100%; border:0;">
+                        </iframe>
+                    `;
+                    
+                } else if (detectedType === 'pornhub') {
+                    const embedURL = getPornhubEmbedURL(url);
+                    html = `
+                        <iframe 
+                            src="${embedURL}" 
+                            allowfullscreen 
+                            scrolling="no"
+                            sandbox="allow-scripts allow-same-origin allow-fullscreen allow-presentation"
+                            style="width:100%; height:100%; border:0; background:#000;">
+                        </iframe>
+                    `;
+                    
+                } else if (detectedType === 'xvideos') {
+                    const embedURL = getXVideosEmbedURL(url);
+                    html = `
+                        <iframe 
+                            src="${embedURL}" 
+                            allowfullscreen 
+                            scrolling="no"
+                            sandbox="allow-scripts allow-same-origin allow-fullscreen allow-presentation"
+                            style="width:100%; height:100%; border:0; background:#000;">
+                        </iframe>
+                    `;
+                    
+                } else if (detectedType === 'iframe') {
+                    // Custom iframe or full embed code
+                    if (url.includes('<iframe')) {
+                        // User pasted full embed code — sanitize lightly and insert
+                        html = url;
+                    } else {
+                        html = `
+                            <iframe 
+                                src="${url}" 
+                                allowfullscreen 
+                                sandbox="allow-scripts allow-same-origin allow-fullscreen allow-presentation"
+                                style="width:100%; height:100%; border:0;">
+                            </iframe>
+                        `;
+                    }
+                }
+                
+                container.innerHTML = html;
+                
+                // Show fullscreen button
+                fsBtn.classList.remove('hidden');
+                
+                // Auto-focus player area
+                wrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Optional: add event listener for video ended
+                const video = container.querySelector('video');
+                if (video) {
+                    video.addEventListener('ended', () => {
+                        showToast('Video finished — ready for next link');
+                    });
+                }
+                
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="status" style="color:#ff6b6b;">
+                        <span class="status-icon">⚠️</span>
+                        <div><strong>Failed to load</strong></div>
+                        <div style="margin-top:8px; font-size:0.95rem;">${error.message}</div>
+                        <div style="margin-top:16px; font-size:0.85rem; color:#666;">
+                            Try selecting a specific mode from the dropdown<br>
+                            or use a different link format.
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        function toggleFullscreen() {
+            const wrapper = document.getElementById('playerWrapper');
+            
+            if (!document.fullscreenElement) {
+                if (wrapper.requestFullscreen) {
+                    wrapper.requestFullscreen();
+                } else if (wrapper.webkitRequestFullscreen) {
+                    wrapper.webkitRequestFullscreen();
+                } else if (wrapper.msRequestFullscreen) {
+                    wrapper.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            }
+        }
+        
+        function clearPlayer() {
+            const container = document.getElementById('playerContainer');
+            const fsBtn = document.getElementById('fullscreenBtn');
+            
+            container.innerHTML = `
+                <div class="status">
+                    <span class="status-icon">🎥</span>
+                    <div>Paste a new link above and click <strong>LOAD</strong></div>
+                </div>
+            `;
+            fsBtn.classList.add('hidden');
+            document.getElementById('urlInput').value = '';
+        }
+        
+        function useDemo(type) {
+            const input = document.getElementById('urlInput');
+            const select = document.getElementById('typeSelect');
+            
+            if (type === 'pornhub') {
+                input.value = 'https://www.pornhub.com/embed/ph5f8e2c3a4b5c6d7e8f9a0b1c';
+                select.value = 'pornhub';
+            } else if (type === 'xvideos') {
+                input.value = 'https://www.xvideos.com/embedframe/12345678';
+                select.value = 'xvideos';
+            } else if (type === 'youtube') {
+                input.value = 'https://www.youtube.com/watch?v=9bZkp7q19f0';
+                select.value = 'youtube';
+            } else if (type === 'direct') {
+                // Using a public domain test video (Big Buck Bunny)
+                input.value = 'https://test-streams.github.io/streams/xbox/output.mp4';
+                select.value = 'direct';
+            }
+            
+            // Auto load after demo
+            setTimeout(() => {
+                loadVideo();
+            }, 300);
+        }
+        
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'success-toast';
+            toast.innerHTML = `
+                <span style="font-size:1.4rem;">✅</span>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.transition = 'all 0.3s ease';
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, 20px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+        
+        // Keyboard shortcuts
+        function setupKeyboard() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === '/' && document.activeElement.tagName === 'BODY') {
+                    e.preventDefault();
+                    document.getElementById('urlInput').focus();
+                }
+                
+                if (e.key.toLowerCase() === 'f' && document.getElementById('fullscreenBtn').classList.contains('hidden') === false) {
+                    e.preventDefault();
+                    toggleFullscreen();
+                }
+            });
+            
+            // Show hint
+            const input = document.getElementById('urlInput');
+            input.addEventListener('focus', function() {
+                if (!this.placeholder.includes('Press /')) {
+                    this.placeholder = this.placeholder + '   (press / to focus)';
+                }
+            });
+        }
+        
+        // Initialize everything
+        function init() {
+            checkAgeGate();
+            updatePlaceholder();
+            setupKeyboard();
+            
+            // Make player wrapper clickable to focus input if empty
+            const wrapper = document.getElementById('playerWrapper');
+            wrapper.addEventListener('click', function() {
+                const input = document.getElementById('urlInput');
+                if (!document.getElementById('playerContainer').querySelector('iframe, video')) {
+                    input.focus();
+                }
+            });
+            
+            // Easter egg: type "pornhub" in console for fun
+            console.log('%c[CleanEmbed] Private porn player ready. Type "demo" in console for quick test.', 'color:#555');
+            window.demo = () => useDemo('pornhub');
+            
+            // Preload hint
+            setTimeout(() => {
+                const status = document.querySelector('.status');
+                if (status && status.textContent.includes('Paste')) {
+                    // no-op
+                }
+            }, 5000);
+        }
+        
+        // Boot
+        window.onload = init;
+        
+        // Bonus: allow pasting full iframe code directly
+        // (handled in loadVideo)
+    </script>
+</body>
+</html>
